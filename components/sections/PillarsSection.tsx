@@ -1,33 +1,33 @@
-import { Scale, CalendarDays, Layers, Users } from "lucide-react";
+import { Scale, GraduationCap, Landmark, Users } from "lucide-react";
 
 const pillars = [
   {
+    id: "unity",
+    icon: Users,
+    title: "Unity & Global Community",
+    description:
+      "Building stronger relationships among Oroko people at home and abroad, encouraging collaboration, solidarity and a lasting sense of belonging.",
+  },
+  {
+    id: "culture",
+    icon: Landmark,
+    title: "Culture & Heritage",
+    description:
+      "Preserving and promoting Oroko history, languages, traditions and cultural values while passing our identity on to younger generations.",
+  },
+  {
+    id: "development",
+    icon: GraduationCap,
+    title: "Development & Empowerment",
+    description:
+      "Promoting education, youth empowerment, skills development, community initiatives and sustainable opportunities in Orokoland.",
+  },
+  {
     id: "governance",
     icon: Scale,
-    title: "Governance",
+    title: "Good Governance & Accountability",
     description:
-      "A transparent, democratic framework through the General Assembly, Executive, and specialized Committees — ensuring accountable leadership.",
-  },
-  {
-    id: "events",
-    icon: CalendarDays,
-    title: "Events & Conventions",
-    description:
-      "Annual conventions, seminars, and cultural gatherings that bring our global membership together to celebrate, connect, and collaborate.",
-  },
-  {
-    id: "projects",
-    icon: Layers,
-    title: "Projects & Initiatives",
-    description:
-      "Community development projects, capacity-building programs, and initiatives that create tangible impact for our members and communities.",
-  },
-  {
-    id: "community",
-    icon: Users,
-    title: "Community & Members",
-    description:
-      "A verified, global network of individual members with a shared directory, profiles, and tools that strengthen ties across borders.",
+      "Upholding democracy, transparency, responsible leadership, inclusion and respect for the rights and dignity of every member.",
   },
 ];
 
@@ -45,7 +45,7 @@ export function PillarsSection() {
             <span className="h-px w-8 bg-oroko-gold/60" />
           </div>
           <h2 className="font-heading text-4xl lg:text-5xl font-bold text-white text-balance">
-            What We Stand For
+            OUR FOUR PRIORITIES
           </h2>
           <p className="text-white/50 max-w-xl mx-auto leading-relaxed">
             Four interconnected pillars that define OROKO International and

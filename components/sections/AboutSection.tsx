@@ -66,15 +66,16 @@ export function AboutSection() {
             </div>
 
             <h2 className="font-heading text-4xl lg:text-5xl font-bold text-oroko-black leading-tight text-balance">
-              A Community Built on{" "}
-              <span className="text-gold-gradient">Shared Purpose</span>
+              United by Heritage,{" "}
+              <span className="text-gold-gradient">Driven by Purpose.</span>
             </h2>
 
             <p className="text-muted-foreground leading-relaxed">
-              OROKO International Organization is a membership-driven body
-              bringing together individuals from across the globe under the
-              values of unity, excellence, and service. We are committed to
-              the growth and empowerment of our members and the development of Orokoland.
+              OROKO International Organization (OIO) is a global community organisation 
+              dedicated to bringing together Oroko sons and daughters, wherever they may live.
+              Rooted in our shared heritage and inspired by a common vision, we seek to strengthen the bonds 
+              between our people, preserve our cultural identity and promote the social, educational and 
+              economic development of Orokoland.              
             </p>
 
             <p className="text-muted-foreground leading-relaxed">
