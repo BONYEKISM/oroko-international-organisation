@@ -124,7 +124,7 @@ export default function AboutPage() {
                 </div>
 
                 <h2 className="font-heading text-4xl lg:text-5xl font-bold text-oroko-black leading-tight text-balance">
-                  A Platform Built for Every Oroko Voice
+                  Your Heritage. Your Community. Your Place
                 </h2>
 
                 <p className="text-muted-foreground leading-relaxed text-lg">
@@ -132,10 +132,8 @@ export default function AboutPage() {
                 </p>
 
                 <p className="text-muted-foreground leading-relaxed">
-                  This platform brings together Oroko sons and daughters across
-                  the globe under the principles of unity, democracy,
-                  transparency, accountability, inclusiveness, and mutual
-                  respect.
+                  OIO is a community-driven organisation in which people can participate meaningfully, 
+                  leadership is accountable and collective ambitions are pursued with purpose.
                 </p>
 
                 <p className="text-muted-foreground leading-relaxed">
