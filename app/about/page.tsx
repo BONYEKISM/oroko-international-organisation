@@ -25,9 +25,9 @@ const principles = [
   { icon: Scale, label: "Democracy", desc: "Every member has a voice in how the Organisation is run." },
   { icon: Eye, label: "Transparency", desc: "Our affairs are conducted openly and accountably." },
   { icon: ShieldCheck, label: "Accountability", desc: "Leadership remains answerable to the collective membership." },
-  { icon: Users, label: "Inclusiveness", desc: "Every Oroko son and daughter belongs here, wherever they are." },
+  { icon: Users, label: "Inclusiveness", desc: "Every oroko registered member belongs here, wherever they are." },
   { icon: Handshake, label: "Mutual Respect", desc: "Every opinion matters; every member is valued equally." },
-  { icon: Globe, label: "Unity", desc: "Our diversity across borders is the foundation of our strength." },
+  { icon: Globe, label: "Unity", desc: "We believe in solidarity, cooperation and a common sense of belonging." },
 ];
 
 const pillars = [
@@ -44,7 +44,7 @@ const pillars = [
   {
     icon: Sprout,
     title: "Sustainable Development",
-    desc: "Giving back to Orokoland through development projects, education, healthcare, infrastructure and community-led initiatives.",
+    desc: "Giving back to Orokoland through sustainable development projects, education, healthcare, infrastructure and community-led initiatives.",
   },
   {
     icon: Heart,
