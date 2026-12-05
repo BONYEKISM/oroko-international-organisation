@@ -82,7 +82,7 @@ export default function AboutPage() {
               <span className="text-gold-gradient">International</span>
             </h1>
             <p className="text-white/60 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto">
-              Unity · Culture · Development
+              Unity-Identity-Purpose-Shared Future
             </p>
           </div>
         </section>
@@ -100,9 +100,9 @@ export default function AboutPage() {
                     &ldquo;
                   </div>
                   <p className="font-heading text-white text-xl lg:text-2xl leading-relaxed italic font-light">
-                    A strong organisation is built on a sound Constitution,
-                    democratic governance, transparency in its affairs, and
-                    respect for the rights and dignity of every member.
+                    OROKO International Organization (OIO) is a global cultural and development organisation committed to 
+                    bringing Oroko people together, wherever they may live.Rooted in our common heritage, OIO provides a 
+                    platform for unity, cultural expression, democratic participation and collective development.
                   </p>
                   <div className="mt-8 flex items-center gap-3">
                     <span className="h-px w-8 bg-oroko-gold" />
@@ -193,6 +193,24 @@ export default function AboutPage() {
               <div className="flex items-center justify-center gap-3 mb-4">
                 <span className="h-px w-8 bg-oroko-gold" />
                 <span className="text-oroko-gold text-xs tracking-[0.3em] uppercase font-medium">
+                  Our Vision
+                </span>
+                <span className="h-px w-8 bg-oroko-gold" />
+              </div>
+              <h2 className="font-heading text-4xl lg:text-5xl font-bold text-oroko-black mb-6 text-balance">
+                Unity, Empowerment & Prosperity.
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
+                A united, empowered and prosperous Oroko community whose heritage is preserved, 
+                whose people are connected across borders and whose collective potential contributes 
+                to sustainable development.
+              </p>
+            </div>
+
+            <div className="text-center mb-14">
+              <div className="flex items-center justify-center gap-3 mb-4">
+                <span className="h-px w-8 bg-oroko-gold" />
+                <span className="text-oroko-gold text-xs tracking-[0.3em] uppercase font-medium">
                   Our Mission
                 </span>
                 <span className="h-px w-8 bg-oroko-gold" />
@@ -201,11 +219,9 @@ export default function AboutPage() {
                 What We Are Here to Do
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
-                Our mission is to preserve and promote the rich cultural
-                heritage of the Oroko people, strengthen the bonds among our
-                global community, and give back to Orokoland through
-                sustainable development projects, education, youth
-                empowerment, and humanitarian initiatives.
+                To promote unity, preserve Oroko culture, encourage inclusive leadership and support 
+                initiatives that advance the social, educational, cultural and economic wellbeing of 
+                our people.
               </p>
             </div>
 
@@ -271,7 +287,7 @@ export default function AboutPage() {
         <section className="bg-oroko-warm-white py-20 lg:py-24">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="font-heading text-4xl lg:text-5xl font-bold text-oroko-black mb-5 text-balance">
-              Your Place Is Here
+              OIO - The Platform to Belong.
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-10 max-w-2xl mx-auto text-lg">
               Whether you are in Africa, Europe, the Americas or anywhere in

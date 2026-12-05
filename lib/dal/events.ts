@@ -58,6 +58,37 @@ export type MyRegistration = {
   checkedInAt?: string;
 };
 
+const generalAssembly2026: EventDetail = {
+  id: "general-assembly-2026",
+  title: "General Assembly Meeting",
+  slug: "general-assembly-meeting-6-december-2026",
+  summary:
+    "The 2026 General Assembly of OROKO International: reviewing progress, setting priorities and strengthening our global community.",
+  description:
+    "Members of OROKO International are invited to the General Assembly Meeting on 6 December 2026. The meeting will bring members together to review the organisation's work, consider key matters, and strengthen unity and accountability across the global OROKO community.\n\nFurther details, including the programme and participation arrangements, will be announced.",
+  type: "meeting",
+  status: "published",
+  format: "in_person",
+  startDate: "2026-12-06T12:00:00+01:00",
+  timezone: "Europe/Paris",
+  city: "Tournan-en-Brie",
+  country: "France",
+  isFeatured: true,
+  isFree: true,
+  lowestPrice: 0,
+  currency: "EUR",
+  attendeeCount: 0,
+  venue: {
+    name: "OROKO International Head Office",
+    address: "48 Rue du Président Poincaré",
+    city: "77220 Tournan-en-Brie",
+    country: "France",
+  },
+  ticketTypes: [],
+  schedule: [],
+  tags: ["general assembly", "meeting", "governance"],
+};
+
 export const getUpcomingEvents = cache(async (limit = 12): Promise<EventSummary[]> => {
   await connectDB();
   const now = new Date();
@@ -69,7 +100,13 @@ export const getUpcomingEvents = cache(async (limit = 12): Promise<EventSummary[
     .sort({ isFeatured: -1, startDate: 1 })
     .limit(limit)
     .lean<IEvent[]>();
-  return events.map(toSummary);
+  const dbEvents = events.map(toSummary);
+  const gaDate = new Date(generalAssembly2026.startDate);
+  const gaAlreadyIncluded = dbEvents.some((event) => event.slug === generalAssembly2026.slug);
+  if (!gaAlreadyIncluded && gaDate >= now) {
+    return [generalAssembly2026, ...dbEvents].slice(0, limit);
+  }
+  return dbEvents;
 });
 
 export const getPastEvents = cache(async (limit = 6): Promise<EventSummary[]> => {
@@ -87,6 +124,7 @@ export const getPastEvents = cache(async (limit = 6): Promise<EventSummary[]> =>
 });
 
 export const getEventBySlug = cache(async (slug: string): Promise<EventDetail | null> => {
+  if (slug === generalAssembly2026.slug) return generalAssembly2026;
   await connectDB();
   const event = await Event.findOne({ slug, isPublic: true }).lean<IEvent>();
   if (!event) return null;

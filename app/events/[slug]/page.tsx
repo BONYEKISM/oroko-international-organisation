@@ -173,9 +173,19 @@ export default async function EventDetailPage({ params }: Props) {
         <div>
           <div className="bg-white border border-oroko-gold/20 rounded-sm p-6 sticky top-24">
             <h3 className="font-heading text-xl font-semibold text-oroko-black mb-5">
-              {registrationOpen ? "Register" : isPast ? "Event has passed" : "Registrations closed"}
+              {event.id === "general-assembly-2026"
+                ? "Programme & Details"
+                : registrationOpen
+                  ? "Register"
+                  : isPast
+                    ? "Event has passed"
+                    : "Registrations closed"}
             </h3>
-            {registrationOpen ? (
+            {event.id === "general-assembly-2026" ? (
+              <p className="text-sm text-muted-foreground">
+                Registration details and the meeting programme will be announced.
+              </p>
+            ) : registrationOpen ? (
               <EventRegistrationForm
                 eventId={event.id}
                 ticketTypes={event.ticketTypes}
