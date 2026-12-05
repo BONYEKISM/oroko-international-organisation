@@ -287,12 +287,11 @@ export default function AboutPage() {
         <section className="bg-oroko-warm-white py-20 lg:py-24">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="font-heading text-4xl lg:text-5xl font-bold text-oroko-black mb-5 text-balance">
-              OIO - The Platform to Belong.
+              OIO - The Platform to Belong
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-10 max-w-2xl mx-auto text-lg">
               Whether you are in Africa, Europe, the Americas or anywhere in
-              the world — if you are an Oroko son or daughter, or connected to
-              the Oroko community, OROKO International is your home.
+              the world — if you are an Oroko son or daughter, OROKO International is your home.
             </p>
             <Link
               href="/auth/register"
