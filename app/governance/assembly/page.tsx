@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getMeetings, getDocuments } from "@/lib/dal/governance";
+import { secondSessionMinutes } from "@/lib/governance-public-documents";
 import { MeetingCard } from "@/components/governance/MeetingCard";
 import { DocumentCard } from "@/components/governance/DocumentCard";
 import { Scale, ArrowLeft, Users, FileText } from "lucide-react";
@@ -13,6 +14,16 @@ export default async function AssemblyPage() {
     getMeetings({ organ: "general_assembly", publicOnly: true, limit: 6 }),
     getDocuments({ organ: "general_assembly", publicOnly: true, limit: 6 }),
   ]);
+  const existingMinutes = documents.find(
+    (document) => document.title === secondSessionMinutes.title,
+  );
+  const assemblyDocuments = existingMinutes
+    ? documents.map((document) =>
+        document.id === existingMinutes.id
+          ? { ...document, attachmentUrl: secondSessionMinutes.attachmentUrl }
+          : document,
+      )
+    : [secondSessionMinutes, ...documents].slice(0, 6);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -80,11 +91,11 @@ export default async function AssemblyPage() {
         <h2 className="font-heading text-2xl font-bold text-oroko-black mb-6">
           Public Documents
         </h2>
-        {documents.length === 0 ? (
+        {assemblyDocuments.length === 0 ? (
           <EmptyState icon={FileText} label="No public documents yet" />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {documents.map((d) => <DocumentCard key={d.id} doc={d} />)}
+            {assemblyDocuments.map((d) => <DocumentCard key={d.id} doc={d} />)}
           </div>
         )}
       </section>

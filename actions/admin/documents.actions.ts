@@ -7,11 +7,12 @@ import GovernanceDocument from "@/models/GovernanceDocument";
 import { requireAdminSession } from "@/lib/admin-auth";
 import { PERMISSIONS } from "@/lib/permissions";
 import { logAudit } from "@/lib/audit";
+import { GOVERNANCE_DOCUMENT_TYPES } from "@/lib/governance-document-types";
 import type { ActionResult } from "@/types";
 
 const schema = z.object({
   title: z.string().min(2, "Required").max(200),
-  type: z.enum(["resolution", "decision", "minutes", "report", "agenda", "statute", "bylaw"]),
+  type: z.enum(GOVERNANCE_DOCUMENT_TYPES),
   summary: z.string().max(500).optional().or(z.literal("")),
   attachmentUrl: z.string().min(1, "A file URL is required").max(500),
   isPublic: z.boolean(),
@@ -40,6 +41,7 @@ export async function uploadDocument(data: unknown): Promise<ActionResult> {
     });
 
     revalidatePath("/admin/documents");
+    revalidatePath("/documents");
     revalidatePath("/governance");
     return { success: true };
   } catch (err) {
@@ -70,6 +72,7 @@ export async function updateDocumentOrgan(id: string, organ: string, committeeId
     });
 
     revalidatePath("/admin/documents");
+    revalidatePath("/documents");
     revalidatePath("/governance");
     return { success: true };
   } catch (err) {
@@ -94,6 +97,7 @@ export async function toggleDocumentPublished(id: string, isPublic: boolean): Pr
     });
 
     revalidatePath("/admin/documents");
+    revalidatePath("/documents");
     revalidatePath("/governance");
     return { success: true };
   } catch (err) {
@@ -117,6 +121,7 @@ export async function deleteDocument(id: string): Promise<ActionResult> {
     });
 
     revalidatePath("/admin/documents");
+    revalidatePath("/documents");
     revalidatePath("/governance");
     return { success: true };
   } catch (err) {
@@ -150,6 +155,7 @@ export async function replaceDocumentVersion(id: string, newAttachmentUrl: strin
     });
 
     revalidatePath("/admin/documents");
+    revalidatePath("/documents");
     return { success: true };
   } catch (err) {
     console.error("[replaceDocumentVersion]", err);

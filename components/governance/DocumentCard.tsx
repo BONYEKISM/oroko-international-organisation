@@ -1,25 +1,25 @@
 import { FileText, Download, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { DocumentSummary } from "@/lib/dal/governance";
-
-const typeLabel: Record<string, string> = {
-  resolution: "Resolution",
-  decision: "Decision",
-  minutes: "Minutes",
-  report: "Report",
-  agenda: "Agenda",
-  statute: "Statute",
-  bylaw: "By-Law",
-};
+import {
+  GOVERNANCE_DOCUMENT_TYPE_LABELS,
+  isGovernanceDocumentType,
+} from "@/lib/governance-document-types";
 
 const typeStyle: Record<string, string> = {
+  constitution: "bg-oroko-green/10 text-oroko-green border-oroko-green/20",
+  policy: "bg-oroko-green/10 text-oroko-green border-oroko-green/20",
   resolution: "bg-purple-50 text-purple-600 border-purple-200",
   decision: "bg-oroko-gold/10 text-oroko-gold border-oroko-gold/20",
   minutes: "bg-blue-50 text-blue-600 border-blue-200",
   report: "bg-emerald-50 text-emerald-600 border-emerald-200",
+  financial: "bg-emerald-50 text-emerald-600 border-emerald-200",
+  committee_document: "bg-emerald-50 text-emerald-600 border-emerald-200",
   agenda: "bg-muted text-muted-foreground border-border",
   statute: "bg-oroko-green/10 text-oroko-green border-oroko-green/20",
   bylaw: "bg-oroko-green/10 text-oroko-green border-oroko-green/20",
+  form: "bg-muted text-muted-foreground border-border",
+  other: "bg-muted text-muted-foreground border-border",
 };
 
 export function DocumentCard({ doc }: { doc: DocumentSummary }) {
@@ -38,7 +38,9 @@ export function DocumentCard({ doc }: { doc: DocumentSummary }) {
         {/* Type + reference */}
         <div className="flex items-center gap-2 flex-wrap mb-2">
           <span className={cn("text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 border rounded-sm", typeStyle[doc.type] ?? typeStyle.agenda)}>
-            {typeLabel[doc.type] ?? doc.type}
+            {isGovernanceDocumentType(doc.type)
+              ? GOVERNANCE_DOCUMENT_TYPE_LABELS[doc.type]
+              : doc.type.replace(/_/g, " ")}
           </span>
           {doc.reference && (
             <span className="text-[10px] font-mono text-muted-foreground">{doc.reference}</span>

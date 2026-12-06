@@ -11,6 +11,7 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { Badge } from "@/components/ui/badge";
 import { DocumentFormDialog } from "@/components/admin/documents/DocumentFormDialog";
 import { DocumentRowActions } from "@/components/admin/documents/DocumentRowActions";
+import { GOVERNANCE_DOCUMENT_TYPE_LABELS } from "@/lib/governance-document-types";
 
 const ORGAN_LABELS: Record<string, string> = {
   general_assembly: "General Assembly",
@@ -30,7 +31,11 @@ export default async function DocumentsPage() {
 
   return (
     <div>
-      <PageHeader title="Documents" description="Constitution, bylaws, policies, reports, minutes, and more." action={<DocumentFormDialog committees={committeeOptions} />} />
+      <PageHeader
+        title="Documents"
+        description="Upload and publish documents. Their category determines the section they appear in on the public Documents page."
+        action={<DocumentFormDialog committees={committeeOptions} />}
+      />
 
       {documents.length === 0 ? (
         <EmptyState icon={FileText} title="No documents uploaded yet" />
@@ -49,7 +54,7 @@ export default async function DocumentsPage() {
             {documents.map((d) => (
               <AdminTableRow key={d._id.toString()}>
                 <td className="font-medium text-oroko-black max-w-xs truncate">{d.title}</td>
-                <td className="capitalize">{d.type.replace(/_/g, " ")}</td>
+                <td>{GOVERNANCE_DOCUMENT_TYPE_LABELS[d.type]}</td>
                 <td>
                   {ORGAN_LABELS[d.organ] ?? d.organ}
                   {d.organ === "committee" && d.committee && "name" in d.committee ? ` · ${d.committee.name}` : ""}

@@ -1,20 +1,8 @@
 import mongoose, { Schema, Document, Model, Types } from "mongoose";
 import type { GovernanceOrgan } from "./GovernanceMeeting";
+import { GOVERNANCE_DOCUMENT_TYPES, type GovernanceDocumentType } from "@/lib/governance-document-types";
 
-export type DocumentType =
-  | "resolution"
-  | "decision"
-  | "minutes"
-  | "report"
-  | "agenda"
-  | "statute"
-  | "bylaw"
-  | "constitution"
-  | "policy"
-  | "form"
-  | "financial"
-  | "committee_document"
-  | "other";
+export type DocumentType = GovernanceDocumentType;
 
 export interface IGovernanceDocument extends Document {
   organ: GovernanceOrgan;
@@ -45,7 +33,7 @@ const GovernanceDocumentSchema = new Schema<IGovernanceDocument>(
     meeting: { type: Schema.Types.ObjectId, ref: "GovernanceMeeting" },
     type: {
       type: String,
-      enum: ["resolution", "decision", "minutes", "report", "agenda", "statute", "bylaw", "constitution", "policy", "form", "financial", "committee_document", "other"],
+      enum: [...GOVERNANCE_DOCUMENT_TYPES],
       required: true,
     },
     title: { type: String, required: true, trim: true },

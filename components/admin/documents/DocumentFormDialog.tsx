@@ -15,6 +15,10 @@ import {
 } from "@/components/ui/dialog";
 import { uploadDocument } from "@/actions/admin/documents.actions";
 import { Plus, UploadCloud } from "lucide-react";
+import {
+  GOVERNANCE_DOCUMENT_TYPES,
+  GOVERNANCE_DOCUMENT_TYPE_LABELS,
+} from "@/lib/governance-document-types";
 
 // Called by CldUploadWidget — extract URL from whichever result shape arrives
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -23,7 +27,6 @@ function extractUploadUrl(result: any): string | undefined {
   return typeof info === "object" ? info?.secure_url : undefined;
 }
 
-const TYPES = ["constitution", "bylaw", "policy", "report", "minutes", "form", "financial", "committee_document", "resolution", "decision", "agenda", "statute", "other"];
 const ORGANS = [
   { value: "general_assembly", label: "General Assembly" },
   { value: "executive", label: "Executive" },
@@ -76,9 +79,14 @@ export function DocumentFormDialog({ committees = [] }: Props) {
             <Select value={type} onValueChange={(v) => setType(v ?? "report")}>
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
-                {TYPES.map((t) => <SelectItem key={t} value={t} className="capitalize">{t.replace(/_/g, " ")}</SelectItem>)}
+                {GOVERNANCE_DOCUMENT_TYPES.map((type) => (
+                  <SelectItem key={type} value={type}>{GOVERNANCE_DOCUMENT_TYPE_LABELS[type]}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
+            <p className="text-xs text-muted-foreground">
+              This category determines the section where the document appears on the public Documents page.
+            </p>
           </div>
           <div className="space-y-1.5">
             <Label>Publish under</Label>
@@ -88,6 +96,9 @@ export function DocumentFormDialog({ committees = [] }: Props) {
                 {ORGANS.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
               </SelectContent>
             </Select>
+            <p className="text-xs text-muted-foreground">
+              This assigns the document to its governance area. Committee documents also need a committee selected below.
+            </p>
           </div>
           {organ === "committee" && (
             <div className="space-y-1.5">
