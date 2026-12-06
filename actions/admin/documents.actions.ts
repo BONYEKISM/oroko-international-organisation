@@ -14,6 +14,7 @@ const schema = z.object({
   title: z.string().min(2, "Required").max(200),
   type: z.enum(GOVERNANCE_DOCUMENT_TYPES),
   summary: z.string().max(500).optional().or(z.literal("")),
+  adoptedAt: z.union([z.literal(""), z.iso.date()]).optional(),
   attachmentUrl: z.string().min(1, "A file URL is required").max(500),
   isPublic: z.boolean(),
   organ: z.enum(["general_assembly", "executive", "committee"]),
@@ -28,9 +29,10 @@ export async function uploadDocument(data: unknown): Promise<ActionResult> {
     const admin = await requireAdminSession(PERMISSIONS.DOCUMENTS_MANAGE);
     await connectDB();
 
-    const { committeeId, ...rest } = parsed.data;
+    const { committeeId, adoptedAt, ...rest } = parsed.data;
     const doc = await GovernanceDocument.create({
       ...rest,
+      adoptedAt: adoptedAt ? new Date(`${adoptedAt}T00:00:00.000Z`) : undefined,
       committee: rest.organ === "committee" && committeeId ? committeeId : undefined,
     });
 

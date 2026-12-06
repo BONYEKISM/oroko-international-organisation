@@ -41,6 +41,7 @@ export function DocumentFormDialog({ committees = [] }: Props) {
   const [title, setTitle] = useState("");
   const [type, setType] = useState("report");
   const [summary, setSummary] = useState("");
+  const [documentDate, setDocumentDate] = useState("");
   const [attachmentUrl, setAttachmentUrl] = useState("");
   const [isPublic, setIsPublic] = useState(true);
   const [organ, setOrgan] = useState("general_assembly");
@@ -53,10 +54,19 @@ export function DocumentFormDialog({ committees = [] }: Props) {
     e.preventDefault();
     setError(null);
     setIsSubmitting(true);
-    const result = await uploadDocument({ title, type, summary, attachmentUrl, isPublic, organ, committeeId });
+    const result = await uploadDocument({
+      title,
+      type,
+      summary,
+      adoptedAt: documentDate,
+      attachmentUrl,
+      isPublic,
+      organ,
+      committeeId,
+    });
     setIsSubmitting(false);
     if (!result.success) { setError(result.error ?? "Failed"); return; }
-    setTitle(""); setSummary(""); setAttachmentUrl(""); setCommitteeId("");
+    setTitle(""); setSummary(""); setDocumentDate(""); setAttachmentUrl(""); setCommitteeId("");
     setOpen(false);
     router.refresh();
   }
@@ -114,6 +124,18 @@ export function DocumentFormDialog({ committees = [] }: Props) {
           <div className="space-y-1.5">
             <Label htmlFor="d-summary">Summary (optional)</Label>
             <Textarea id="d-summary" value={summary} onChange={(e) => setSummary(e.target.value)} rows={2} />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="d-date">Document date (optional)</Label>
+            <Input
+              id="d-date"
+              type="date"
+              value={documentDate}
+              onChange={(e) => setDocumentDate(e.target.value)}
+            />
+            <p className="text-xs text-muted-foreground">
+              Documents are ordered by this date; if left blank, the upload date is used.
+            </p>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="d-url">File URL</Label>

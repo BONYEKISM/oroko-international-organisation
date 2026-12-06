@@ -27,6 +27,9 @@ export default async function DocumentsPage() {
     GovernanceDocument.find({}).sort({ createdAt: -1 }).populate("committee", "name").lean(),
     getCommittees(),
   ]);
+  documents.sort((a, b) =>
+    (b.adoptedAt ?? b.createdAt).getTime() - (a.adoptedAt ?? a.createdAt).getTime(),
+  );
   const committeeOptions = committees.map((c) => ({ id: c.id, name: c.name }));
 
   return (
@@ -65,7 +68,9 @@ export default async function DocumentsPage() {
                     {d.isPublic ? "Published" : "Internal"}
                   </Badge>
                 </td>
-                <td className="text-muted-foreground">{new Date(d.createdAt).toLocaleDateString()}</td>
+                <td className="text-muted-foreground">
+                  {new Date(d.adoptedAt ?? d.createdAt).toLocaleDateString()}
+                </td>
                 <td>
                   <DocumentRowActions
                     id={d._id.toString()}

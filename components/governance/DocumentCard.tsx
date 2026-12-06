@@ -23,6 +23,8 @@ const typeStyle: Record<string, string> = {
 };
 
 export function DocumentCard({ doc }: { doc: DocumentSummary }) {
+  const documentDate = doc.adoptedAt ?? doc.createdAt;
+
   return (
     <div className="bg-white border border-border rounded-sm p-5 hover:border-oroko-gold/20 hover:shadow-sm transition-all flex items-start gap-4">
       {/* Icon */}
@@ -56,9 +58,9 @@ export function DocumentCard({ doc }: { doc: DocumentSummary }) {
         )}
 
         <div className="flex items-center justify-between mt-3">
-          {doc.adoptedAt && (
+          {documentDate && (
             <span className="text-xs text-muted-foreground">
-              {new Date(doc.adoptedAt).toLocaleDateString("en-US", {
+              {new Date(documentDate).toLocaleDateString("en-US", {
                 year: "numeric",
                 month: "short",
                 day: "numeric",

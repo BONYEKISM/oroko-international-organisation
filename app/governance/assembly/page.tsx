@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getMeetings, getDocuments } from "@/lib/dal/governance";
+import {
+  getMeetings,
+  getDocuments,
+  sortGovernanceDocumentsByDate,
+} from "@/lib/dal/governance";
 import { secondSessionMinutes } from "@/lib/governance-public-documents";
 import { MeetingCard } from "@/components/governance/MeetingCard";
 import { DocumentCard } from "@/components/governance/DocumentCard";
@@ -17,13 +21,15 @@ export default async function AssemblyPage() {
   const existingMinutes = documents.find(
     (document) => document.title === secondSessionMinutes.title,
   );
-  const assemblyDocuments = existingMinutes
-    ? documents.map((document) =>
-        document.id === existingMinutes.id
-          ? { ...document, attachmentUrl: secondSessionMinutes.attachmentUrl }
-          : document,
-      )
-    : [secondSessionMinutes, ...documents].slice(0, 6);
+  const assemblyDocuments = sortGovernanceDocumentsByDate(
+    existingMinutes
+      ? documents.map((document) =>
+          document.id === existingMinutes.id
+            ? { ...document, attachmentUrl: secondSessionMinutes.attachmentUrl }
+            : document,
+        )
+      : [...documents, secondSessionMinutes],
+  ).slice(0, 6);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

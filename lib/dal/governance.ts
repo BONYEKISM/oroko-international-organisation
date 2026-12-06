@@ -100,9 +100,20 @@ export type DocumentSummary = {
   title: string;
   summary?: string;
   adoptedAt?: string;
+  createdAt?: string;
   attachmentUrl?: string;
   isPublic: boolean;
 };
+
+export function sortGovernanceDocumentsByDate<T extends Pick<DocumentSummary, "adoptedAt" | "createdAt">>(
+  documents: T[],
+): T[] {
+  return [...documents].sort((a, b) => {
+    const dateA = a.adoptedAt ?? a.createdAt;
+    const dateB = b.adoptedAt ?? b.createdAt;
+    return new Date(dateB ?? 0).getTime() - new Date(dateA ?? 0).getTime();
+  });
+}
 
 function publicHttpsUrl(value?: string) {
   return value?.startsWith("https://") ? value : undefined;
@@ -393,7 +404,7 @@ export async function getDocuments(opts: {
     .populate("committee", "name")
     .lean<(IGovernanceDocument & { committee?: { name: string } | null })[]>();
 
-  return docs.map((d) => ({
+  return sortGovernanceDocumentsByDate(docs.map((d) => ({
     id: (d._id as Types.ObjectId).toString(),
     organ: d.organ,
     committeeName: d.committee?.name,
@@ -402,7 +413,8 @@ export async function getDocuments(opts: {
     title: d.title,
     summary: d.summary,
     adoptedAt: d.adoptedAt?.toISOString(),
+    createdAt: d.createdAt?.toISOString(),
     attachmentUrl: d.attachmentUrl,
     isPublic: d.isPublic,
-  }));
+  })));
 }

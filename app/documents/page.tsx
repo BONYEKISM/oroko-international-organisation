@@ -11,7 +11,11 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { DocumentCard } from "@/components/governance/DocumentCard";
-import { getDocuments, type DocumentSummary } from "@/lib/dal/governance";
+import {
+  getDocuments,
+  sortGovernanceDocumentsByDate,
+  type DocumentSummary,
+} from "@/lib/dal/governance";
 import { secondSessionMinutes } from "@/lib/governance-public-documents";
 
 export const dynamic = "force-dynamic";
@@ -79,13 +83,15 @@ export default async function DocumentsPage() {
   const existingMinutes = publishedDocuments.find(
     (document) => document.title === secondSessionMinutes.title,
   );
-  const documents = existingMinutes
-    ? publishedDocuments.map((document) =>
-        document.id === existingMinutes.id
-          ? { ...document, attachmentUrl: secondSessionMinutes.attachmentUrl }
-          : document,
-      )
-    : [secondSessionMinutes, ...publishedDocuments];
+  const documents = sortGovernanceDocumentsByDate(
+    existingMinutes
+      ? publishedDocuments.map((document) =>
+          document.id === existingMinutes.id
+            ? { ...document, attachmentUrl: secondSessionMinutes.attachmentUrl }
+            : document,
+        )
+      : [...publishedDocuments, secondSessionMinutes],
+  );
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
