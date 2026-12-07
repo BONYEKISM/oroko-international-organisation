@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  ArrowLeft,
   ArrowDown,
   ArrowRight,
   BookOpen,
@@ -176,7 +177,7 @@ export default async function DocumentsPage() {
           const sectionDocuments = documents.filter((document) => types.includes(document.type));
           return (
             <section key={id} id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-8">
-              <div className="mb-5 flex items-start gap-4 border-b border-border pb-5">
+              <div className="mb-5 flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-start">
                 <span className={`inline-flex shrink-0 rounded-sm border p-2.5 ${accent}`}>
                   <Icon className="size-5" strokeWidth={1.6} />
                 </span>
@@ -186,6 +187,15 @@ export default async function DocumentsPage() {
                   </h2>
                   <p className="mt-1 text-sm text-muted-foreground">{description}</p>
                 </div>
+                {id === "meeting-resources" && (
+                  <Link
+                    href="/"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-oroko-green transition-colors hover:text-oroko-gold sm:ml-auto sm:mt-1"
+                  >
+                    <ArrowLeft className="size-4" />
+                    Back to homepage
+                  </Link>
+                )}
               </div>
               {sectionDocuments.length > 0 ? (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
