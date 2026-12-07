@@ -108,8 +108,8 @@ export default async function DocumentsPage() {
             Documents &amp; Publications
           </h1>
           <p className="max-w-2xl text-white/65 leading-relaxed sm:text-lg">
-            Access the public records and official resources of OROKO International,
-            organized by type for easy reference.
+            Access the public records and official resources of OROKO International.
+            
           </p>
           <div className="flex flex-wrap gap-3 mt-8">
             <Link
