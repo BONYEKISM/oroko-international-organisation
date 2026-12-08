@@ -53,7 +53,7 @@ export default async function ExecutivePage() {
               Executive <span className="text-oroko-gold">Council</span>
             </h1>
             <a
-              href="#council"
+              href="#officers-heading"
               className="mt-7 inline-flex items-center gap-2 border-b border-oroko-gold/50 pb-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-oroko-gold"
             >
               Meet the Council <ArrowDown className="size-3.5" />
@@ -106,42 +106,40 @@ export default async function ExecutivePage() {
           </section>
         </ScrollReveal>
 
-        <ScrollReveal>
-          <section aria-labelledby="officers-heading">
-            <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-oroko-gold">The Interim Government</p>
-                <h2 id="officers-heading" className="font-heading text-3xl font-semibold text-oroko-black sm:text-4xl">
-                  Council officers
-                </h2>
-              </div>
-              <p className="max-w-md text-sm leading-6 text-muted-foreground">
-                Select an officer to read their approved profile and portfolio.
-              </p>
+        <section aria-labelledby="officers-heading">
+          <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-oroko-gold">The Interim Government</p>
+              <h2 id="officers-heading" className="font-heading text-3xl font-semibold text-oroko-black sm:text-4xl">
+                Council officers
+              </h2>
             </div>
+            <p className="max-w-md text-sm leading-6 text-muted-foreground">
+              Select an officer to read their approved profile and portfolio.
+            </p>
+          </div>
 
-            {otherPositions.length === 0 ? (
-              <div className="rounded-sm border border-dashed border-border bg-white px-6 py-14 text-center">
-                <Building2 className="mx-auto mb-4 size-8 text-oroko-gold/70" strokeWidth={1.4} />
-                <p className="font-heading text-xl font-semibold text-oroko-black">No additional positions are currently published</p>
-                <p className="mt-2 text-sm text-muted-foreground">Council positions will appear here when made active.</p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {otherPositions.map((position) => (
-                  <OfficerCard
-                    key={position.id}
-                    roleName={position.roleName}
-                    officer={position.officer}
-                    responsibilities={position.responsibilities}
-                    description={position.description}
-                    hasUnpublishedOfficer={position.hasUnpublishedOfficer}
-                  />
-                ))}
-              </div>
-            )}
-          </section>
-        </ScrollReveal>
+          {otherPositions.length === 0 ? (
+            <div className="rounded-sm border border-dashed border-border bg-white px-6 py-14 text-center">
+              <Building2 className="mx-auto mb-4 size-8 text-oroko-gold/70" strokeWidth={1.4} />
+              <p className="font-heading text-xl font-semibold text-oroko-black">No additional positions are currently published</p>
+              <p className="mt-2 text-sm text-muted-foreground">Council positions will appear here when made active.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {otherPositions.map((position) => (
+                <OfficerCard
+                  key={position.id}
+                  roleName={position.roleName}
+                  officer={position.officer}
+                  responsibilities={position.responsibilities}
+                  description={position.description}
+                  hasUnpublishedOfficer={position.hasUnpublishedOfficer}
+                />
+              ))}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );

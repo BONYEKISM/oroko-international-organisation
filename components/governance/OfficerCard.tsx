@@ -108,7 +108,8 @@ function OfficerCardContent({
   hasUnpublishedOfficer = false,
   featured = false,
   presidentialMessage,
-}: Props & { roleName: string }) {
+  onViewProfile,
+}: Props & { roleName: string; onViewProfile?: () => void }) {
   const term = officer ? termLabel(officer) : undefined;
   const isVacant = !officer && !hasUnpublishedOfficer;
 
@@ -145,13 +146,14 @@ function OfficerCardContent({
                 : "This leadership position is currently vacant."}
             </p>
           )}
-          {officer?.bio && (
-            <p className="mt-5 line-clamp-3 text-sm leading-6 text-white/50">{officer.bio}</p>
-          )}
-          {officer && (
-            <span className="mt-7 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-oroko-gold">
+          {officer && onViewProfile && (
+            <button
+              type="button"
+              onClick={onViewProfile}
+              className="mt-7 inline-flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-oroko-gold transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oroko-gold"
+            >
               View presidential profile <ArrowUpRight className="size-3.5" />
-            </span>
+            </button>
           )}
         </div>
       </div>
@@ -259,29 +261,42 @@ function OfficerDetails({ officer }: { officer: OfficerProfile }) {
 
 export function OfficerCard(props: Props) {
   const roleName = props.roleName ?? props.officer?.roleName ?? "Executive Council";
-  const content = <OfficerCardContent {...props} roleName={roleName} />;
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   if (!props.officer) {
-    return <article aria-label={`${roleName}: ${props.hasUnpublishedOfficer ? "profile forthcoming" : "to be appointed"}`}>{content}</article>;
+    return (
+      <article aria-label={`${roleName}: ${props.hasUnpublishedOfficer ? "profile forthcoming" : "to be appointed"}`}>
+        <OfficerCardContent {...props} roleName={roleName} />
+      </article>
+    );
   }
 
   return (
     <Dialog open={isProfileOpen} onOpenChange={setIsProfileOpen}>
-      <div
-        role="button"
-        tabIndex={0}
-        aria-label={`View ${props.officer.userName}, ${roleName}, profile`}
-        className="group block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oroko-gold"
-        onClick={() => setIsProfileOpen(true)}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            setIsProfileOpen(true);
-          }
-        }}
-      >
-        {content}
-      </div>
+      {props.featured ? (
+        <article className="block h-full w-full text-left">
+          <OfficerCardContent
+            {...props}
+            roleName={roleName}
+            onViewProfile={() => setIsProfileOpen(true)}
+          />
+        </article>
+      ) : (
+        <div
+          role="button"
+          tabIndex={0}
+          aria-label={`View ${props.officer.userName}, ${roleName}, profile`}
+          className="group block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oroko-gold"
+          onClick={() => setIsProfileOpen(true)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              setIsProfileOpen(true);
+            }
+          }}
+        >
+          <OfficerCardContent {...props} roleName={roleName} />
+        </div>
+      )}
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogDescription>Executive Council officer profile</DialogDescription>
