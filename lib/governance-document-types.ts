@@ -1,5 +1,6 @@
 export const GOVERNANCE_DOCUMENT_TYPES = [
   "constitution",
+  "administrative_document",
   "bylaw",
   "policy",
   "report",
@@ -18,6 +19,7 @@ export type GovernanceDocumentType = (typeof GOVERNANCE_DOCUMENT_TYPES)[number];
 
 export const GOVERNANCE_DOCUMENT_TYPE_LABELS: Record<GovernanceDocumentType, string> = {
   constitution: "Constitution",
+  administrative_document: "Official Administrative Document",
   bylaw: "By-law",
   policy: "Policy",
   report: "Report",

@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowDown,
   ArrowRight,
+  Building2,
   BookOpen,
   ClipboardList,
   FileText,
@@ -52,6 +53,14 @@ const categories: DocumentCategory[] = [
     types: ["constitution", "statute", "bylaw", "policy"],
     icon: Landmark,
     accent: "text-oroko-green bg-oroko-green/10 border-oroko-green/15",
+  },
+  {
+    id: "official-administrative-documents",
+    title: "Official Administrative Documents",
+    description: "Official administrative records and documents published by the organization.",
+    types: ["administrative_document"],
+    icon: Building2,
+    accent: "text-oroko-gold bg-oroko-gold/10 border-oroko-gold/20",
   },
   {
     id: "resolutions",

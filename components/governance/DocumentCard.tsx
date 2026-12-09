@@ -8,6 +8,7 @@ import {
 
 const typeStyle: Record<string, string> = {
   constitution: "bg-oroko-green/10 text-oroko-green border-oroko-green/20",
+  administrative_document: "bg-oroko-gold/10 text-oroko-gold border-oroko-gold/20",
   policy: "bg-oroko-green/10 text-oroko-green border-oroko-green/20",
   resolution: "bg-purple-50 text-purple-600 border-purple-200",
   decision: "bg-oroko-gold/10 text-oroko-gold border-oroko-gold/20",
